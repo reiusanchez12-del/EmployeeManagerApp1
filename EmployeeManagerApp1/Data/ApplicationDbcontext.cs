@@ -1,5 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
-using EmployeeManagerApp1.Models; 
+﻿using EmployeeManagerApp1.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace EmployeeManagerApp1.Data
 {
@@ -10,5 +10,6 @@ namespace EmployeeManagerApp1.Data
         }
 
         public DbSet<Employee> Employees { get; set; }
+        public DbSet<Equipment> Equipment { get; set; }
     }
 }
