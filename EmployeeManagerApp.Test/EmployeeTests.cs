@@ -1,0 +1,44 @@
+﻿using NUnit.Framework;
+using EmployeeManagerApp1.Models;
+using System;
+
+namespace EmployeeManagerApp.Test
+{
+    [TestFixture]
+    public class EmployeeTests
+    {
+        [Test]
+        public void CalculateAnnualBonus_ValidSalary_ReturnsTenPercent()
+        {
+            // 1. ARRANGE: Set up the initial state
+            var employee = new Employee
+            {
+                FullName = "Juan Dela Cruz",
+                Department = "IT",
+                Salary = 60000m
+            };
+            decimal expectedBonus = 6000m;
+
+            // 2. ACT: Execute the method being tested
+            decimal actualBonus = employee.CalculateAnnualBonus();
+
+            // 3. ASSERT: Verify the result matches our expectation
+            Assert.That(actualBonus, Is.EqualTo(expectedBonus));
+        }
+
+        [Test]
+        public void CalculateAnnualBonus_NegativeSalary_ThrowsArgumentException()
+        {
+            // 1. ARRANGE
+            var employee = new Employee
+            {
+                FullName = "Juan Dela Cruz",
+                Department = "IT",
+                Salary = -5000m
+            };
+
+            // 2. ACT & 3. ASSERT
+            Assert.Catch<ArgumentException>(() => employee.CalculateAnnualBonus());
+        }
+    }
+}
